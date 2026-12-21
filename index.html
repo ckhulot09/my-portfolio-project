@@ -1,262 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leoval Maupoy - Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mediaqueries.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leoval Maupoy — IT Infrastructure Specialist &amp; Full-Stack Developer</title>
+  <meta name="description" content="Explore Leoval Maupoy’s work in IT infrastructure, system administration, and web and mobile development in Dubai, UAE.">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mediaqueries.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch { /* Local storage may be disabled. */ }
+  </script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <nav id="desktop-nav">
-        <div class="logo">Leoval Maupoy</div>
-        <div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <nav id="hamburger-nav">
-        <div class="logo">Leoval Maupoy</div>
-        <div class="hamburger-menu">
-            <div class="hamburger-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-            </div>
-            <div class="menu-links">
-                <li><a href="#about" onclick="toggleMenu()">About</a></li>
-                <li><a href="#about" onclick="toggleMenu()">Experience</a></li>
-                <li><a href="#about" onclick="toggleMenu()">Projects</a></li>
-                <li><a href="#about" onclick="toggleMenu()">Contact</a></li>
-            </div>
-        </div>
-    </nav>
-    <section id="profile">
-        <div class="section__pic-container">
-            <img src="./assets/profile-pic.png" alt="Leoval Maupoy Profile Picture">
-        </div>
-        <div class="section__text">
-            <p class="section__text__p1">Hello, I'm</p>
-            <h1 class="title">Leoval Maupoy</h1>
-            <p class="section__text__p2">Frontend Developer</p>
-            <div class="btn-container">
-                <button class="btn btn-color-2" onclick="window.open('./assets/resume-attachment.pdf', '_blank')">Download CV</button>
-                <button class="btn btn-color-1" onclick="location.href='./#contact'">Contact Info</button>
-            </div>
-            <div class="socials-container">
-                <img src="./assets/linkedin.png" alt="My LinkedIn Profile" class="icon" onclick="window.open('https://www.linkedin.com/in/leoval-maupoy-294179b6/', '_blank')">
-                <img src="./assets/github.png" alt="My Github Profile" class="icon" onclick="window.open('https://github.com/ckhulot09', '_blank')">
-            </div>
-        </div>
-    </section>
-    <section id="about">
-        <p class="section__text__p1">Get To Know More</p>
-        <h1 class="title">About Me</h1>
-        <div class="section-container">
-            <div class="section__pic-container">
-                <img src="./assets/about-pic.png" alt="Profile Picture" class="about-pic">
-            </div>
-            <div class="about-details-container">
-            <div class="about-containers">
-                <div class="details-container">
-                    <img src="./assets/experience.png" alt="Experience Icon" class="icon">
-                    <h3>Experience</h3>
-                    <p>No Experience<br />Frontend Developer</p>
-                </div>
-                <div class="details-container">
-                    <img src="./assets/education.png" alt="Education Icon" class="icon">
-                    <h3>Education</h3>
-                    <p>Bachelor of Science in <br />Information Technology</p>
-                </div>
-            </div>
-            <div class="text-container">
-                <p>Hi, I'm Leoval Maupoy. A passionate Frontend Developer currently residing in Dubai, UAE. I am an experienced IT professional with expertise in frontend web development, proficient in technologies such as HTML, CSS, JavaScript, React (MERN stack), NextJS, jQuery, TailwindCSS, and MaterialCSS, which I have utilized to build responsive and interactive web applications.</p>
-            </div>
-        </div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .7A11.6 11.6 0 0 0 8.34 23.3c.58.1.8-.25.8-.56v-2.2c-3.24.7-3.93-1.36-3.93-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.28 3.4.98.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.75 0-1.28.46-2.32 1.2-3.13-.11-.29-.51-1.48.12-3.09 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.23 2.8.11 3.09.75.81 1.2 1.85 1.2 3.13 0 4.47-2.72 5.45-5.31 5.74.42.36.8 1.07.8 2.15v3.2c0 .3.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.2 1.5h17.6c1 0 1.7.7 1.7 1.7v17.6c0 1-.7 1.7-1.7 1.7H3.2c-1 0-1.7-.7-1.7-1.7V3.2c0-1 .7-1.7 1.7-1.7ZM4.7 9.3h3.1v10H4.7zM6.25 4.4a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9.3v10h3.1v-4.95c0-1.31.25-2.58 1.9-2.58 1.63 0 1.65 1.49 1.65 2.67v4.86h3.1v-5.49c0-2.69-.58-4.75-3.73-4.75-1.52 0-2.54.83-2.95 1.62h-.04V9.3z"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21.2 13.1A9.4 9.4 0 0 1 10.9 2.8a9.3 9.3 0 1 0 10.3 10.3Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 7-5 5 5 5m11-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7" rx="2"/><rect x="2.5" y="14" width="19" height="7" rx="2"/><path d="M6.3 6.5h.2m-.2 11h.2"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7.5 19a6.5 6.5 0 1 1 6.1-8.8A4.7 4.7 0 1 1 18.2 19Z"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="6" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 8v4m-6.5 4v-4h13v4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+
+  <a class="skip" href="#home">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Leoval Maupoy, home">
+        <img src="assets/monogram.svg" width="64" height="40" alt="">
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <div class="header-tools">
+        <button type="button" class="icon-link theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="icon dark-icon" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="icon light-icon" aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+        <a class="button button-contact" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        <button class="icon-link menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+        </button>
+      </div>
     </div>
-    <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#experience'">
-    </section>
-    <section id="experience">
-        <p class="section__text__p1">Explore My</p>
-        <h1 class="title">Experience</h1>
-        <div class="experience-details-container">
-            <div class="about-containers">
-                <div class="details-container">
-                    <h2 class="experience-sub-title">Frontend Developer</h2>
-                    <div class="article-container">
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>HTML</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>CSS</h3>
-                                <p>Experienced</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>JavaScript</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>TypeScript</h3>
-                                <p>Basic</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>React JS</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>Next JS</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>SASS</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>JQuery</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-                <div class="details-container">
-                    <h2 class="experience-sub-title">Others</h2>
-                    <div class="article-container">
-                        
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>Node JS</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>Express JS</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>Mongo DB</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>Git</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img src="./assets/checkmark.png" alt="Experience icon" class="icon">
-                            <div>
-                                <h3>Github</h3>
-                                <p>Intermediate</p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            </div>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
+      <div class="container hero-inner">
+        <div class="intro">
+          <p class="eyebrow">Hello, I’m</p>
+          <h1 id="hero-title">Leoval Maupoy<span>.</span></h1>
+          <p class="role">IT Infrastructure Specialist <span>&amp; Full-Stack Developer</span></p>
+          <p class="summary">I manage servers and cloud services for three companies in Dubai. I built their websites and the Fixit Employee Portal for iOS and Android.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+            <a class="button secondary" href="assets/Leoval_Maupoy_CV.pdf" download>Download CV <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          </div>
+          <div class="profile-links">
+            <span class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Dubai, UAE</span>
+            <a class="icon-link" href="https://www.linkedin.com/in/leoval-maupoy-294179b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <a class="icon-link" href="https://github.com/ckhulot09" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
+            <a class="icon-link" href="mailto:maupoy.leoval@gmail.com" aria-label="Email Leoval"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
         </div>
-        <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#projects'">
-    </section>
-    <section id="projects">
-        <p class="section__text__p1">Browse My Recent</p>
-        <h1 class="title">Projects</h1>
-        <div class="experience-details-container">
-            <div class="about-containers">
-                <div class="details-container color-container">
-                <div class="article-container">
-                    <img src="./assets/project-1.png" alt="Project 1" class="project-img">
-                </div>  
-                <h2 class="experience-sub-title project-title">Pest Control Management System</h2>
-                <div class="btn-container">
-                    <button class="btn btn-color-2 project-btn" onclick="window.open('https://github.com/ckhulot09/pest-control-website', '_blank')">Github</button>
-                    <button class="btn btn-color-2 project-btn" onclick="window.open('https://ezzy-ph.netlify.app/', '_blank')">Live Demo</button>
-                </div>
-                </div>
-                <div class="details-container color-container">
-                <div class="article-container">
-                    <img src="./assets/project-2.png" alt="Project 2" class="project-img">
-                </div>  
-                <h2 class="experience-sub-title project-title">Project Two</h2>
-                <div class="btn-container">
-                    <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Github</button>
-                    <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Live Demo</button>
-                </div>
-                </div>
-                <div class="details-container color-container">
-                <div class="article-container">
-                    <img src="./assets/project-3.png" alt="Project 3" class="project-img">
-                </div>  
-                <h2 class="experience-sub-title project-title">Project Three</h2>
-                <div class="btn-container">
-                    <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Github</button>
-                    <button class="btn btn-color-2 project-btn" onclick="location.href='https://github.com/'">Live Demo</button>
-                </div>
-                </div>
-            </div>
+        <div class="portrait">
+          <div class="orbit" aria-hidden="true">
+            <span class="orbit-icon orbit-server"><svg class="icon"><use href="#server"/></svg></span>
+            <span class="orbit-icon orbit-code"><svg class="icon"><use href="#code"/></svg></span>
+            <span class="orbit-icon orbit-cloud"><svg class="icon"><use href="#cloud"/></svg></span>
+            <i></i><i></i><i></i>
+          </div>
+          <!-- Frame the supplied photograph at its original resolution without changing the file. -->
+          <svg class="headshot" viewBox="0 205 1024 1050" role="img" aria-label="Portrait of Leoval Maupoy">
+            <clipPath id="silhouette">
+              <path d="M238 1260 244 1238Q232 1238 235 1230L251 1183Q252 1168 264 1144C224 1083 182 974 177 892L175 865 177 844 182 764Q181 754 184 747Q180 700 204 683Q227 668 284 650C327 635 341 616 375 607Q398 587 408 566Q413 559 420 558L412 501Q389 507 390 489C390 480 380 474 375 435Q376 411 387 409L383 396 384 393 381 376 382 366 380 365 383 349 381 347Q383 318 401 296L407 291Q411 280 430 269L458 247Q495 218 536 224Q603 223 622 273Q646 273 653 303Q678 330 678 362L676 365 678 373 675 378 675 385 672 390 674 393 669 403 671 406 665 417 666 421 659 431 657 451 652 466 634 506Q646 521 626 525Q617 551 593 576L588 598 604 622Q634 631 665 654Q727 672 752 684Q763 680 769 696Q777 714 775 727Q790 736 789 750Q809 789 815 819L817 824 821 848Q827 849 825 858L830 877Q839 877 836 890Q868 962 880 1017Q894 1035 880 1076Q871 1134 852 1147C844 1153 830 1153 803 1159Q766 1170 756 1169L729 1169 735 1198 748 1248 745 1260Z"/>
+            </clipPath>
+            <image href="assets/leoval-maupoy.jpeg" width="1024" height="1536" clip-path="url(#silhouette)"/>
+          </svg>
         </div>
-        <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#contact'">
+      </div>
     </section>
-    <section id="contact">
-        <p class="section__text__p1">Get in Touch</p>
-        <h1 class="title">Contact Me</h1>
-        <div class="contact-info-upper-container">
-            <div class="contact-info-container">
-                <img src="./assets/email.png" alt="Email icon" class="icon contact-icon">
-                <p><a href="mailto:examplemail@gmail.com">maupoy.leoval@gmail.com</a></p>
-            </div>
-            <div class="contact-info-container">
-                <img src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon">
-                <p><a href="https://www.linkedin.com/in/leoval-maupoy-294179b6/" target="_blank">LinkedIn</a></p>
-            </div>
+
+    <section class="section container projects" id="projects" aria-labelledby="work-heading">
+      <div class="section-heading">
+        <h2 id="work-heading">Featured projects<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filter featured projects" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" data-filter="website" aria-pressed="false">Websites</button>
         </div>
-    </section>
-    <footer>
-        <nav>
-            <div class="nav-links-container">
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+      </div>
+      <div class="project-grid">
+        <article class="project" data-category="mobile">
+          <div class="project-image phones">
+            <img src="assets/fixit-employee-portal.png" alt="Fixit Employee Portal login, dashboard, and attendance screens" width="852" height="1847" loading="lazy">
+          </div>
+          <div class="project-copy">
+            <h3><a href="assets/fixit-employee-portal.png" class="showcase-link" aria-label="View Fixit Employee Portal showcase">Fixit Employee Portal <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a></h3>
+            <p>Fixit employees can record attendance, request leave, and check payslips and documents from their phones.</p>
+            <p class="access">Google Play &amp; Apple App Store <span>For Fixit employees only</span></p>
+          </div>
+        </article>
+        <article class="project" data-category="website">
+          <div class="project-image fixitmanpower">
+            <div class="browser-preview">
+              <img src="assets/fixitmanpower.jpg" alt="Fixit Manpower Supply homepage" width="1560" height="900" loading="lazy">
             </div>
-        </nav>
-        <p>Copyright &#169; 2024 Leoval Maupoy. All Rights Reserved.</p>
-    </footer>
-    <script src="script.js"></script>
+          </div>
+          <div class="project-copy">
+            <h3><a href="https://www.fixitmanpower.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Fixit Manpower Supply website">Fixit Manpower Supply <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
+            <p>A recruitment website where candidates can browse jobs across the UAE and employers can request staff.</p>
+            <p class="domain">www.fixitmanpower.ae</p>
+          </div>
+        </article>
+        <article class="project" data-category="website">
+          <div class="project-image terrafirmasolutions">
+            <div class="browser-preview">
+              <img src="assets/terrafirmasolutions.jpg" alt="Terrafirma Solutions homepage" width="1560" height="900" loading="lazy">
+            </div>
+          </div>
+          <div class="project-copy">
+            <h3><a href="https://www.terrafirmasolutions.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Terrafirma Solutions website">Terrafirma Solutions <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
+            <p>A recruitment site for international applicants, hiring teams, and partner agencies, with job listings and online applications.</p>
+            <p class="domain">www.terrafirmasolutions.ae</p>
+          </div>
+        </article>
+        <article class="project" data-category="website">
+          <div class="project-image terrafirmacontracting">
+            <div class="browser-preview">
+              <img src="assets/terrafirmacontracting.jpg" alt="Terrafirma Contracting homepage" width="1560" height="900" loading="lazy">
+            </div>
+          </div>
+          <div class="project-copy">
+            <h3><a href="https://www.terrafirmacontracting.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Terrafirma Contracting website">Terrafirma Contracting <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
+            <p>A corporate website showcasing construction projects and workforce services, with a proposal request form for clients.</p>
+            <p class="domain">www.terrafirmacontracting.ae</p>
+          </div>
+        </article>
+      </div>
+      <details class="more">
+        <summary>More projects <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+        <div class="more-projects">
+          <article>
+            <h3>HR management portal</h3>
+            <p>An internal web app for HR and workforce administration.</p>
+          </article>
+          <article>
+            <h3>Outlook signature generator</h3>
+            <p>A Next.js tool with live previews and HTML export for three company brands.</p>
+          </article>
+          <article>
+            <h3><a href="https://www.affan.ae/" target="_blank" rel="noopener noreferrer">Affan Innovative Structures <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
+            <p>A corporate website built with Next.js, TypeScript, and Tailwind CSS.</p>
+          </article>
+          <article>
+            <h3><a href="https://ezzy-ph.netlify.app/" target="_blank" rel="noopener noreferrer">Pest management system <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
+            <p>A web app for managing pest control services at EZZY PH.</p>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="skills" id="skills" aria-labelledby="skills-heading">
+      <div class="section container">
+        <h2 id="skills-heading">Technical skills<span>.</span></h2>
+        <div class="skill-grid">
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#server"/></svg>
+            <h3>Systems administration</h3>
+            <p>Windows Server, Active Directory (AD DS), Windows 10/11, file sharing, backups, and IT asset management.</p>
+          </article>
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>
+            <h3>Linux &amp; virtualization</h3>
+            <p>Ubuntu, Kali Linux, Oracle VirtualBox, command-line tools, package management, and system monitoring.</p>
+          </article>
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#network"/></svg>
+            <h3>Networking &amp; security</h3>
+            <p>Firewalls, routers, switches, Wi-Fi access points, network troubleshooting, permissions, and authentication.</p>
+          </article>
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>
+            <h3>Cloud &amp; IT support</h3>
+            <p>Microsoft 365, Google Workspace, corporate email, DNS, domain management, Vercel, and user support.</p>
+          </article>
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#code"/></svg>
+            <h3>Web &amp; mobile development</h3>
+            <p>React, Next.js, TypeScript, JavaScript, React Native, Expo, HTML, CSS, and Tailwind CSS.</p>
+          </article>
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#data"/></svg>
+            <h3>Backend &amp; databases</h3>
+            <p>Node.js, Express, APIs, JWT authentication, PostgreSQL, Supabase, MongoDB, Git, and GitHub.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container experience" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience<span>.</span></h2>
+      <div class="timeline">
+        <article>
+          <p class="dates">Jul 2026 – Present</p>
+          <div>
+            <h3>IT Support Specialist</h3>
+            <p class="employer">Fixit Manpower Supply, Terrafirma Solutions &amp; Terrafirma Contracting · Dubai, UAE</p>
+            <p>I support staff across the three companies and manage Google Workspace, DNS, Vercel deployments, and Supabase services. I built and deployed all three corporate websites, developed the HR and employee portals, and created a shared Outlook signature generator.</p>
+          </div>
+        </article>
+        <article>
+          <p class="dates">Sep 2024 – Jun 2026</p>
+          <div>
+            <h3>IT / Web Developer / System Administrator</h3>
+            <p class="employer">Affan Innovative Structures L.L.C. · Dubai, UAE</p>
+            <p>I administered Windows servers, Active Directory, file shares, and network equipment. I also helped migrate the company from Google Workspace to Microsoft 365 and maintained web services and backups.</p>
+          </div>
+        </article>
+        <details class="more">
+          <summary>Earlier experience <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <article>
+            <p class="dates">Feb 2023 – Dec 2023</p>
+            <div>
+              <h3>Intake Coordinator (Freelance)</h3>
+              <p class="employer">Sleep Technologies · Clackamas, USA</p>
+              <p>I maintained patient and order records in Brightree and resolved documentation and processing issues.</p>
+            </div>
+          </article>
+          <article>
+            <p class="dates">Jul 2021 – Nov 2022</p>
+            <div>
+              <h3>Senior Process Executive</h3>
+              <p class="employer">Infosys BPM Limited · Bonifacio Global City, Philippines</p>
+              <p>I managed user permissions, supported data migrations, and worked with application teams to resolve data issues.</p>
+            </div>
+          </article>
+          <article>
+            <p class="dates">Apr 2019 – Jun 2021</p>
+            <div>
+              <h3>Customer Service Representative</h3>
+              <p class="employer">Infosys BPM Limited · Bonifacio Global City, Philippines</p>
+              <p>I investigated customer issues, documented solutions, and maintained CRM records.</p>
+            </div>
+          </article>
+          <article>
+            <p class="dates">Feb 2018 – Mar 2019</p>
+            <div>
+              <h3>Quality Control Inspector</h3>
+              <p class="employer">SPi Global · Calamba, Philippines</p>
+              <p>I tested files against quality standards, reported findings, and recommended process improvements.</p>
+            </div>
+          </article>
+          <article>
+            <p class="dates">Apr 2016 – Jan 2018</p>
+            <div>
+              <h3>IT Support</h3>
+              <p class="employer">Young Generation Academy · Caloocan, Philippines</p>
+              <p>I maintained school computers, server software, firewalls, network infrastructure, and backup routines.</p>
+            </div>
+          </article>
+        </details>
+        <article class="education">
+          <p class="dates">Education · 2011 – 2015</p>
+          <div>
+            <h3>Bachelor of Science in Information Technology</h3>
+            <p class="employer">System Technology Institute (STI) · Quezon City, Philippines</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div>
+          <h2 id="contact-heading">Get in touch<span>.</span></h2>
+          <div class="email-row">
+            <a href="mailto:maupoy.leoval@gmail.com">maupoy.leoval@gmail.com</a>
+            <button type="button" class="icon-link copy" aria-label="Copy email address" title="Copy email address" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+            </button>
+            <span class="copy-result" role="status"></span>
+          </div>
+        </div>
+        <div class="contact-profiles">
+          <a href="https://www.linkedin.com/in/leoval-maupoy-294179b6/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          <a href="https://github.com/ckhulot09" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <span>© <span id="year">2026</span> Leoval Maupoy</span>
+      <a href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="showcase" aria-label="Fixit Employee Portal showcase">
+    <form method="dialog">
+      <button class="icon-link" type="submit" aria-label="Close showcase" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <img src="assets/fixit-employee-portal.png" alt="Fixit Employee Portal for attendance, leave and requests, payslips, documents, and company rules." width="852" height="1847" loading="lazy">
+  </dialog>
 </body>
 </html>
