@@ -3,23 +3,69 @@ const header = document.querySelector('.site-header');
 const menu = document.querySelector('#navigation');
 const menuButton = document.querySelector('.menu-toggle');
 const themeButton = document.querySelector('.theme-toggle');
-const navLinks = [...menu.querySelectorAll('a'), header.querySelector('.button-contact')];
+const navLinks = [...menu.querySelectorAll('a')];
 const sections = navLinks.map(link => document.querySelector(link.hash));
 
 root.classList.add('js');
 document.querySelector('#year').textContent = new Date().getFullYear();
 menuButton.hidden = false;
 themeButton.hidden = false;
-themeButton.setAttribute('aria-pressed', root.dataset.theme === 'dark');
 
+function setTheme(light) {
+  root.dataset.theme = light ? 'light' : 'dark';
+  themeButton.setAttribute('aria-pressed', light);
+  themeButton.querySelector('use').setAttribute('href', light ? '#moon' : '#sun');
+}
+
+setTheme(root.dataset.theme === 'light');
 themeButton.addEventListener('click', () => {
-  const dark = root.dataset.theme !== 'dark';
-  root.dataset.theme = dark ? 'dark' : 'light';
-  themeButton.setAttribute('aria-pressed', dark);
+  setTheme(root.dataset.theme !== 'light');
   try {
-    localStorage.setItem('theme', root.dataset.theme);
-  } catch { /* Still allow switching themes in this tab. */ }
+    localStorage.setItem('portfolio-theme', root.dataset.theme);
+  } catch { /* The current tab can still change themes. */ }
 });
+
+// Keep the heading and screen reader description stable while the visible role changes.
+const typing = document.querySelector('.typing');
+const roles = [typing.textContent, 'Full-Stack Developer', 'IT Infrastructure Specialist', 'Mobile App Developer'];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let timer;
+let roleIndex = 0;
+let heroVisible = true;
+
+function typeRole() {
+  const next = roles[roleIndex];
+  let length = 0;
+  function addLetter() {
+    typing.textContent = next.slice(0, ++length);
+    timer = length === next.length ? setTimeout(eraseRole, 3300) : setTimeout(addLetter, 67);
+  }
+  addLetter();
+}
+
+function eraseRole() {
+  typing.textContent = typing.textContent.slice(0, -1);
+  if (typing.textContent.length) {
+    timer = setTimeout(eraseRole, 32);
+  } else {
+    roleIndex = (roleIndex + 1) % roles.length;
+    timer = setTimeout(typeRole, 140);
+  }
+}
+
+function syncTyping() {
+  clearTimeout(timer);
+  if (reducedMotion.matches) roleIndex = 0;
+  typing.textContent = roles[roleIndex];
+  if (heroVisible && !document.hidden && !reducedMotion.matches) timer = setTimeout(eraseRole, 3300);
+}
+
+reducedMotion.addEventListener('change', syncTyping);
+document.addEventListener('visibilitychange', syncTyping);
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  syncTyping();
+}).observe(typing.parentElement);
 
 function setMenu(open) {
   menu.classList.toggle('open', open);
@@ -33,7 +79,9 @@ menuButton.addEventListener('click', () => {
   if (open) navLinks[0].focus({ preventScroll: true });
 });
 document.addEventListener('click', event => {
-  if (!header.contains(event.target) || event.target.closest('a')) setMenu(false);
+  if (menu.classList.contains('open') && (!header.contains(event.target) || event.target.closest('a'))) {
+    setMenu(false);
+  }
 });
 header.addEventListener('focusout', event => {
   if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
@@ -44,7 +92,7 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-window.matchMedia('(max-width: 780px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
 
 let currentSection;
 function markCurrentSection() {
@@ -61,6 +109,7 @@ function markCurrentSection() {
 
 window.addEventListener('scroll', markCurrentSection, { passive: true });
 window.addEventListener('resize', markCurrentSection);
+document.querySelectorAll('details').forEach(panel => panel.addEventListener('toggle', markCurrentSection));
 markCurrentSection();
 
 const filters = document.querySelector('.filters');
@@ -96,7 +145,7 @@ const copyButton = document.querySelector('.copy');
 if (navigator.clipboard?.writeText) {
   copyButton.hidden = false;
   const message = document.querySelector('.copy-result');
-  const email = document.querySelector('.email-row a');
+  const email = document.querySelector('#email-address');
   let clearMessage;
   copyButton.addEventListener('click', async () => {
     try {

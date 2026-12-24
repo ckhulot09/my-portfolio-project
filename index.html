@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="mediaqueries.css">
   <script>
     try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch { /* Local storage may be disabled. */ }
   </script>
   <script src="script.js" defer></script>
@@ -20,7 +20,6 @@
     <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="github" viewBox="0 0 24 24">
       <path stroke="none" fill="currentColor" d="M12 .7A11.6 11.6 0 0 0 8.34 23.3c.58.1.8-.25.8-.56v-2.2c-3.24.7-3.93-1.36-3.93-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.28 3.4.98.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.75 0-1.28.46-2.32 1.2-3.13-.11-.29-.51-1.48.12-3.09 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.23 2.8.11 3.09.75.81 1.2 1.85 1.2 3.13 0 4.47-2.72 5.45-5.31 5.74.42.36.8 1.07.8 2.15v3.2c0 .3.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/>
     </symbol>
@@ -32,12 +31,6 @@
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="code" viewBox="0 0 24 24"><path d="m6.5 7-5 5 5 5m11-10 5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="server" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7" rx="2"/><rect x="2.5" y="14" width="19" height="7" rx="2"/><path d="M6.3 6.5h.2m-.2 11h.2"/></symbol>
-    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7.5 19a6.5 6.5 0 1 1 6.1-8.8A4.7 4.7 0 1 1 18.2 19Z"/></symbol>
-    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
-    <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
-    <symbol id="network" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="6" rx="1"/><rect x="2" y="16" width="7" height="6" rx="1"/><rect x="15" y="16" width="7" height="6" rx="1"/><path d="M12 8v4m-6.5 4v-4h13v4"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
@@ -47,66 +40,160 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="Leoval Maupoy, home">
-        <img src="assets/monogram.svg" width="64" height="40" alt="">
+        <svg viewBox="0 0 64 40" width="48" height="30" aria-hidden="true">
+          <path fill="currentColor" d="M6 4h8v24h12l-3 8H6z"/>
+          <path fill="var(--blue)" d="M28 4h8l6 17 6-17h8l5 32h-8l-2.6-18.1L44 36h-4l-6.4-18.1L31 36h-8z"/>
+        </svg>
+        Leoval Maupoy
       </a>
+      <button type="button" class="icon-link menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+      </button>
       <nav id="navigation" aria-label="Main">
         <a href="#home" aria-current="location">Home</a>
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="header-tools">
-        <button type="button" class="icon-link theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
-          <svg class="icon dark-icon" aria-hidden="true"><use href="#moon"/></svg>
-          <svg class="icon light-icon" aria-hidden="true"><use href="#sun"/></svg>
-        </button>
-        <a class="button button-contact" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-        <button class="icon-link menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
-        </button>
-      </div>
+      <button type="button" class="icon-link theme-toggle" aria-label="Light mode" aria-pressed="false" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#sun"/></svg>
+      </button>
     </div>
   </header>
   <main>
-    <section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
-      <div class="container hero-inner">
-        <div class="intro">
-          <p class="eyebrow">Hello, I’m</p>
-          <h1 id="hero-title">Leoval Maupoy<span>.</span></h1>
-          <p class="role">IT Infrastructure Specialist <span>&amp; Full-Stack Developer</span></p>
-          <p class="summary">I manage cloud services and provide IT support at Fixit Manpower Supply. I built Fixit’s website and the Employee Portal for iOS and Android.</p>
-          <div class="actions">
-            <a class="button primary" href="#projects">View projects <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-            <a class="button secondary" href="assets/Leoval_Maupoy_CV.pdf" download>Download CV <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
-          </div>
-          <div class="profile-links">
-            <span class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Dubai, UAE</span>
-            <a class="icon-link" href="https://www.linkedin.com/in/leoval-maupoy-294179b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></a>
-            <a class="icon-link" href="https://github.com/ckhulot09" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></a>
-            <a class="icon-link" href="mailto:maupoy.leoval@gmail.com" aria-label="Email Leoval"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></a>
-          </div>
+    <section class="hero container" id="home" aria-labelledby="hero-title" tabindex="-1">
+      <div class="intro">
+        <p class="eyebrow">IT Professional | Cloud &amp; Infrastructure</p>
+        <h1 id="hero-title">Leoval Maupoy</h1>
+        <p class="role">
+          <span class="sr-only">IT Support Specialist, Full-Stack Developer, IT Infrastructure Specialist and Mobile App Developer</span>
+          <span class="typing" aria-hidden="true">IT Support Specialist</span>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore My Work</a>
+          <a class="button" href="#contact">Get In Touch</a>
         </div>
-        <div class="portrait">
-          <div class="orbit" aria-hidden="true">
-            <span class="orbit-icon orbit-server"><svg class="icon"><use href="#server"/></svg></span>
-            <span class="orbit-icon orbit-code"><svg class="icon"><use href="#code"/></svg></span>
-            <span class="orbit-icon orbit-cloud"><svg class="icon"><use href="#cloud"/></svg></span>
-            <i></i><i></i><i></i>
-          </div>
-          <!-- Frame the supplied photograph at its original resolution without changing the file. -->
-          <svg class="headshot" viewBox="0 205 1024 1050" role="img" aria-label="Portrait of Leoval Maupoy">
-            <clipPath id="silhouette">
-              <path d="M238 1260 244 1238Q232 1238 235 1230L251 1183Q252 1168 264 1144C224 1083 182 974 177 892L175 865 177 844 182 764Q181 754 184 747Q180 700 204 683Q227 668 284 650C327 635 341 616 375 607Q398 587 408 566Q413 559 420 558L412 501Q389 507 390 489C390 480 380 474 375 435Q376 411 387 409L383 396 384 393 381 376 382 366 380 365 383 349 381 347Q383 318 401 296L407 291Q411 280 430 269L458 247Q495 218 536 224Q603 223 622 273Q646 273 653 303Q678 330 678 362L676 365 678 373 675 378 675 385 672 390 674 393 669 403 671 406 665 417 666 421 659 431 657 451 652 466 634 506Q646 521 626 525Q617 551 593 576L588 598 604 622Q634 631 665 654Q727 672 752 684Q763 680 769 696Q777 714 775 727Q790 736 789 750Q809 789 815 819L817 824 821 848Q827 849 825 858L830 877Q839 877 836 890Q868 962 880 1017Q894 1035 880 1076Q871 1134 852 1147C844 1153 830 1153 803 1159Q766 1170 756 1169L729 1169 735 1198 748 1248 745 1260Z"/>
-            </clipPath>
-            <image href="assets/leoval-maupoy.jpeg" width="1024" height="1536" clip-path="url(#silhouette)"/>
-          </svg>
+      </div>
+      <img class="portrait" src="assets/leoval-portrait.webp" alt="Leoval Maupoy" width="1254" height="1254" fetchpriority="high">
+    </section>
+
+    <section id="about" class="section container" aria-labelledby="about-title">
+      <p class="eyebrow">Get to know me</p>
+      <h2 id="about-title">About Me</h2>
+      <div class="about-grid">
+        <div class="bio">
+          <h3>IT Support and Full-Stack Development in Dubai</h3>
+          <p>I manage cloud services and provide IT support at Fixit Manpower Supply. I look after Google Workspace, email, user access and DNS.</p>
+          <p>I built Fixit’s website and the Employee Portal for iOS and Android. Employees use the app to check their attendance, request leave and find their payslips.</p>
+          <p>Earlier in my career, I administered Windows servers and Active Directory and helped move a company from Google Workspace to Microsoft 365.</p>
+          <a class="button" href="assets/Leoval_Maupoy_CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download CV</a>
+        </div>
+        <div class="highlights">
+          <article class="card">
+            <h3>Cloud Services</h3>
+            <p>Account access, email, DNS and cloud deployments.</p>
+          </article>
+          <article class="card">
+            <h3>IT Support</h3>
+            <p>Device setup and day-to-day technical support for staff.</p>
+          </article>
+          <article class="card">
+            <h3>Web Development</h3>
+            <p>Recruitment websites and internal HR tools.</p>
+          </article>
+          <article class="card">
+            <h3>Mobile Apps</h3>
+            <p>Employee self-service on iOS and Android.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="section container" id="expertise" aria-labelledby="skills-heading">
+      <span id="skills" aria-hidden="true"></span>
+      <p class="eyebrow">What I work with</p>
+      <h2 id="skills-heading">Technical Expertise</h2>
+      <div class="skill-grid">
+        <article class="card">
+          <h3>Cloud &amp; IT Support</h3>
+          <ul class="tags">
+            <li>Google Workspace</li>
+            <li>Microsoft 365</li>
+            <li>DNS</li>
+            <li>Vercel</li>
+            <li>User support</li>
+            <li>IT asset management</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Systems &amp; Infrastructure</h3>
+          <ul class="tags">
+            <li>Windows Server</li>
+            <li>Active Directory</li>
+            <li>Windows 10/11</li>
+            <li>File sharing</li>
+            <li>Backups</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Networking &amp; Security</h3>
+          <ul class="tags">
+            <li>Firewalls</li>
+            <li>Routers</li>
+            <li>Switches</li>
+            <li>Wi-Fi access points</li>
+            <li>Access permissions</li>
+            <li>Troubleshooting</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Linux &amp; Virtualization</h3>
+          <ul class="tags">
+            <li>Ubuntu</li>
+            <li>Kali Linux</li>
+            <li>Oracle VirtualBox</li>
+            <li>Command line</li>
+            <li>Package management</li>
+            <li>System monitoring</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Web &amp; Mobile Development</h3>
+          <ul class="tags">
+            <li>Next.js</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>JavaScript</li>
+            <li>React Native</li>
+            <li>Expo</li>
+            <li>HTML/CSS</li>
+            <li>Tailwind CSS</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Backend &amp; Tools</h3>
+          <ul class="tags">
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>API development</li>
+            <li>JWT</li>
+            <li>PostgreSQL</li>
+            <li>Supabase</li>
+            <li>MongoDB</li>
+            <li>Git</li>
+            <li>GitHub</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
     <section class="section container projects" id="projects" aria-labelledby="work-heading">
+      <p class="eyebrow">Selected work</p>
       <div class="section-heading">
-        <h2 id="work-heading">Featured projects<span>.</span></h2>
+        <h2 id="work-heading">Featured Projects</h2>
         <div class="filters" role="group" aria-label="Filter featured projects" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
@@ -114,51 +201,61 @@
         </div>
       </div>
       <div class="project-grid">
-        <article class="project" data-category="mobile">
-          <div class="project-image phones">
-            <img src="assets/fixit-employee-portal.png" alt="Fixit Employee Portal login, dashboard, and attendance screens" width="852" height="1847" loading="lazy">
+        <article class="card project" data-category="mobile">
+          <div>
+            <p class="eyebrow">Mobile development</p>
+            <h3>Fixit Employee Portal</h3>
+            <p>Employees can record attendance, request leave and access payslips and documents. The app is available to Fixit employees only through Google Play and the Apple App Store.</p>
+            <ul class="tags">
+              <li>iOS</li>
+              <li>Android</li>
+              <li>Employee services</li>
+            </ul>
+            <a class="project-link showcase-link" href="assets/fixit-employee-portal.png" aria-label="View Fixit Employee Portal showcase">View Showcase <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a>
           </div>
-          <div class="project-copy">
-            <h3><a href="assets/fixit-employee-portal.png" class="showcase-link" aria-label="View Fixit Employee Portal showcase">Fixit Employee Portal <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></a></h3>
-            <p>Fixit employees can record attendance, request leave, and check payslips and documents from their phones.</p>
-            <p class="access">Google Play &amp; Apple App Store <span>For Fixit employees only</span></p>
-          </div>
+          <img class="project-image" src="assets/fixit-employee-portal.png" alt="Fixit Employee Portal dashboard and attendance screens" width="852" height="1847" loading="lazy">
         </article>
-        <article class="project" data-category="website">
-          <div class="project-image fixitmanpower">
-            <div class="browser-preview">
-              <img src="assets/fixitmanpower.jpg" alt="Fixit Manpower Supply homepage" width="1560" height="900" loading="lazy">
-            </div>
-          </div>
-          <div class="project-copy">
-            <h3><a href="https://www.fixitmanpower.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Fixit Manpower Supply website">Fixit Manpower Supply <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
+        <article class="card project" data-category="website">
+          <div>
+            <p class="eyebrow">Web development</p>
+            <h3>Fixit Manpower Supply</h3>
             <p>A recruitment website where candidates can browse jobs across the UAE and employers can request staff.</p>
-            <p class="domain">www.fixitmanpower.ae</p>
+            <ul class="tags">
+              <li>Job search</li>
+              <li>Recruitment</li>
+              <li>Employer enquiries</li>
+            </ul>
+            <a class="project-link" href="https://www.fixitmanpower.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Fixit Manpower Supply website">Visit Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
+          <img class="project-image" src="assets/fixitmanpower.jpg" alt="Fixit Manpower Supply homepage" width="1560" height="900" loading="lazy">
         </article>
-        <article class="project" data-category="website">
-          <div class="project-image terrafirmasolutions">
-            <div class="browser-preview">
-              <img src="assets/terrafirmasolutions.jpg" alt="Terrafirma Solutions homepage" width="1560" height="900" loading="lazy">
-            </div>
+        <article class="card project" data-category="website">
+          <div>
+            <p class="eyebrow">Web development</p>
+            <h3>Terrafirma Solutions</h3>
+            <p>A recruitment website for international applicants, hiring teams and partner agencies. Job seekers can browse vacancies and apply online.</p>
+            <ul class="tags">
+              <li>International recruitment</li>
+              <li>Job listings</li>
+              <li>Applications</li>
+            </ul>
+            <a class="project-link" href="https://www.terrafirmasolutions.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Terrafirma Solutions website">Visit Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <div class="project-copy">
-            <h3><a href="https://www.terrafirmasolutions.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Terrafirma Solutions website">Terrafirma Solutions <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
-            <p>A recruitment site for international applicants, hiring teams, and partner agencies, with job listings and online applications.</p>
-            <p class="domain">www.terrafirmasolutions.ae</p>
-          </div>
+          <img class="project-image" src="assets/terrafirmasolutions.jpg" alt="Terrafirma Solutions homepage" width="1560" height="900" loading="lazy">
         </article>
-        <article class="project" data-category="website">
-          <div class="project-image terrafirmacontracting">
-            <div class="browser-preview">
-              <img src="assets/terrafirmacontracting.jpg" alt="Terrafirma Contracting homepage" width="1560" height="900" loading="lazy">
-            </div>
+        <article class="card project" data-category="website">
+          <div>
+            <p class="eyebrow">Web development</p>
+            <h3>Terrafirma Contracting</h3>
+            <p>A website showcasing construction projects and workforce services. Clients can request a proposal with the trades and staffing levels they need.</p>
+            <ul class="tags">
+              <li>Construction</li>
+              <li>Project portfolio</li>
+              <li>Proposal requests</li>
+            </ul>
+            <a class="project-link" href="https://www.terrafirmacontracting.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Terrafirma Contracting website">Visit Website <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <div class="project-copy">
-            <h3><a href="https://www.terrafirmacontracting.ae/" target="_blank" rel="noopener noreferrer" aria-label="Visit Terrafirma Contracting website">Terrafirma Contracting <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></h3>
-            <p>A corporate website showcasing construction projects and workforce services, with a proposal request form for clients.</p>
-            <p class="domain">www.terrafirmacontracting.ae</p>
-          </div>
+          <img class="project-image" src="assets/terrafirmacontracting.jpg" alt="Terrafirma Contracting homepage" width="1560" height="900" loading="lazy">
         </article>
       </div>
       <details class="more">
@@ -184,132 +281,129 @@
       </details>
     </section>
 
-    <section class="skills" id="skills" aria-labelledby="skills-heading">
-      <div class="section container">
-        <h2 id="skills-heading">Technical skills<span>.</span></h2>
-        <div class="skill-grid">
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#server"/></svg>
-            <h3>Systems administration</h3>
-            <p>Windows Server, Active Directory (AD DS), Windows 10/11, file sharing, backups, and IT asset management.</p>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#terminal"/></svg>
-            <h3>Linux &amp; virtualization</h3>
-            <p>Ubuntu, Kali Linux, Oracle VirtualBox, command-line tools, package management, and system monitoring.</p>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#network"/></svg>
-            <h3>Networking &amp; security</h3>
-            <p>Firewalls, routers, switches, Wi-Fi access points, network troubleshooting, permissions, and authentication.</p>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>
-            <h3>Cloud &amp; IT support</h3>
-            <p>Microsoft 365, Google Workspace, corporate email, DNS, domain management, Vercel, and user support.</p>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#code"/></svg>
-            <h3>Web &amp; mobile development</h3>
-            <p>React, Next.js, TypeScript, JavaScript, React Native, Expo, HTML, CSS, and Tailwind CSS.</p>
-          </article>
-          <article>
-            <svg class="icon" aria-hidden="true"><use href="#data"/></svg>
-            <h3>Backend &amp; databases</h3>
-            <p>Node.js, Express, APIs, JWT authentication, PostgreSQL, Supabase, MongoDB, Git, and GitHub.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container experience" id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience<span>.</span></h2>
+    <section id="experience" class="section container" aria-labelledby="career-heading">
+      <p class="eyebrow">Career history</p>
+      <h2 id="career-heading">Professional Experience</h2>
       <div class="timeline">
-        <article>
-          <p class="dates">Jul 2026 – Present</p>
-          <div>
+        <article class="card position">
+          <div class="job-heading">
             <h3>IT Support Specialist</h3>
-            <p class="employer">Fixit Manpower Supply · Dubai, UAE</p>
-            <p>I manage Google Workspace, email, user access, and DNS. I also support staff and maintain cloud deployments on Vercel and Supabase. I built Fixit’s website, an HR portal, the mobile Employee Portal, and an Outlook signature generator.</p>
+            <p class="dates">Jul 2026 – Present</p>
           </div>
+          <p class="employer">Fixit Manpower Supply · Dubai, UAE</p>
+          <ul>
+            <li>Manage Google Workspace, corporate email, account permissions and DNS.</li>
+            <li>Support staff with hardware, software and connectivity issues and maintain cloud deployments on Vercel and Supabase.</li>
+            <li>Built Fixit’s website, HR portal, mobile Employee Portal and Outlook signature generator.</li>
+          </ul>
         </article>
-        <article>
-          <p class="dates">Sep 2024 – Jun 2026</p>
-          <div>
+        <article class="card position">
+          <div class="job-heading">
             <h3>IT / Web Developer / System Administrator</h3>
-            <p class="employer">Affan Innovative Structures L.L.C. · Dubai, UAE</p>
-            <p>I administered Windows servers, Active Directory, file shares, and network equipment. I also helped migrate the company from Google Workspace to Microsoft 365 and maintained web services and backups.</p>
+            <p class="dates">Sep 2024 – Jun 2026</p>
           </div>
+          <p class="employer">Affan Innovative Structures L.L.C. · Dubai, UAE</p>
+          <ul>
+            <li>Administered Windows servers, Active Directory, file shares, firewalls, switches and routers.</li>
+            <li>Helped migrate the company from Google Workspace to Microsoft 365 and managed staff accounts.</li>
+            <li>Provided technical support, maintained backups and resolved website and email issues.</li>
+          </ul>
         </article>
         <details class="more">
-          <summary>Earlier experience <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
-          <article>
-            <p class="dates">Feb 2023 – Dec 2023</p>
-            <div>
+          <summary>Earlier Experience <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></summary>
+          <article class="card position">
+            <div class="job-heading">
               <h3>Intake Coordinator (Freelance)</h3>
-              <p class="employer">Sleep Technologies · Clackamas, USA</p>
-              <p>I maintained patient and order records in Brightree and resolved documentation and processing issues.</p>
+              <p class="dates">Feb 2023 – Dec 2023</p>
             </div>
+            <p class="employer">Sleep Technologies · Clackamas, USA</p>
+            <ul>
+              <li>I maintained patient and order records in Brightree and resolved documentation and processing issues.</li>
+            </ul>
           </article>
-          <article>
-            <p class="dates">Jul 2021 – Nov 2022</p>
-            <div>
+          <article class="card position">
+            <div class="job-heading">
               <h3>Senior Process Executive</h3>
-              <p class="employer">Infosys BPM Limited · Bonifacio Global City, Philippines</p>
-              <p>I managed user permissions, supported data migrations, and worked with application teams to resolve data issues.</p>
+              <p class="dates">Jul 2021 – Nov 2022</p>
             </div>
+            <p class="employer">Infosys BPM Limited · Bonifacio Global City, Philippines</p>
+            <ul>
+              <li>I managed user permissions, supported data migrations, and worked with application teams to resolve data issues.</li>
+            </ul>
           </article>
-          <article>
-            <p class="dates">Apr 2019 – Jun 2021</p>
-            <div>
+          <article class="card position">
+            <div class="job-heading">
               <h3>Customer Service Representative</h3>
-              <p class="employer">Infosys BPM Limited · Bonifacio Global City, Philippines</p>
-              <p>I investigated customer issues, documented solutions, and maintained CRM records.</p>
+              <p class="dates">Apr 2019 – Jun 2021</p>
             </div>
+            <p class="employer">Infosys BPM Limited · Bonifacio Global City, Philippines</p>
+            <ul>
+              <li>I investigated customer issues, documented solutions, and maintained CRM records.</li>
+            </ul>
           </article>
-          <article>
-            <p class="dates">Feb 2018 – Mar 2019</p>
-            <div>
+          <article class="card position">
+            <div class="job-heading">
               <h3>Quality Control Inspector</h3>
-              <p class="employer">SPi Global · Calamba, Philippines</p>
-              <p>I tested files against quality standards, reported findings, and recommended process improvements.</p>
+              <p class="dates">Feb 2018 – Mar 2019</p>
             </div>
+            <p class="employer">SPi Global · Calamba, Philippines</p>
+            <ul>
+              <li>I tested files against quality standards, reported findings, and recommended process improvements.</li>
+            </ul>
           </article>
-          <article>
-            <p class="dates">Apr 2016 – Jan 2018</p>
-            <div>
+          <article class="card position">
+            <div class="job-heading">
               <h3>IT Support</h3>
-              <p class="employer">Young Generation Academy · Caloocan, Philippines</p>
-              <p>I maintained school computers, server software, firewalls, network infrastructure, and backup routines.</p>
+              <p class="dates">Apr 2016 – Jan 2018</p>
             </div>
+            <p class="employer">Young Generation Academy · Caloocan, Philippines</p>
+            <ul>
+              <li>I maintained school computers, server software, firewalls, network infrastructure, and backup routines.</li>
+            </ul>
           </article>
         </details>
-        <article class="education">
-          <p class="dates">Education · 2011 – 2015</p>
-          <div>
-            <h3>Bachelor of Science in Information Technology</h3>
-            <p class="employer">System Technology Institute (STI) · Quezon City, Philippines</p>
-          </div>
-        </article>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-inner">
-        <div>
-          <h2 id="contact-heading">Get in touch<span>.</span></h2>
-          <div class="email-row">
-            <a href="mailto:maupoy.leoval@gmail.com">maupoy.leoval@gmail.com</a>
-            <button type="button" class="icon-link copy" aria-label="Copy email address" title="Copy email address" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
-            </button>
-            <span class="copy-result" role="status"></span>
-          </div>
+    <section id="education" class="section container" aria-labelledby="education-title">
+      <p class="eyebrow">Academic background</p>
+      <h2 id="education-title">Education</h2>
+      <article class="card position">
+        <div class="job-heading">
+          <h3>Bachelor of Science in Information Technology</h3>
+          <p class="dates">2011 – 2015</p>
         </div>
-        <div class="contact-profiles">
-          <a href="https://www.linkedin.com/in/leoval-maupoy-294179b6/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-          <a href="https://github.com/ckhulot09" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        <p class="employer">System Technology Institute (STI) · Quezon City, Philippines</p>
+      </article>
+    </section>
+
+    <section id="contact" class="section container" aria-labelledby="contact-heading">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-heading">Let’s Connect</h2>
+      <p class="contact-intro">Have a question about a project or an opportunity in IT support, cloud services or software development? I’d be glad to hear from you.</p>
+      <div class="contacts">
+        <div class="card email-row">
+          <a class="contact-link" href="mailto:maupoy.leoval@gmail.com">
+            <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></span>
+            <span><strong>Email</strong><span id="email-address">maupoy.leoval@gmail.com</span></span>
+          </a>
+          <button type="button" class="icon-link copy" aria-label="Copy email address" title="Copy email address" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#copy"/></svg>
+          </button>
+          <span class="copy-result" role="status"></span>
         </div>
+        <a class="card contact-link" href="https://www.linkedin.com/in/leoval-maupoy-294179b6/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg></span>
+          <span><strong>LinkedIn</strong>Connect on LinkedIn</span>
+        </a>
+        <a class="card contact-link" href="https://github.com/ckhulot09" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#github"/></svg></span>
+          <span><strong>GitHub</strong>View my GitHub</span>
+        </a>
+        <a class="card contact-link" href="assets/Leoval_Maupoy_CV.pdf" download>
+          <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></span>
+          <span><strong>Download CV</strong>Leoval Maupoy · PDF</span>
+        </a>
       </div>
     </section>
   </main>
